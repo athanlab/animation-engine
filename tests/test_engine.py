@@ -13,8 +13,47 @@ from engine.camera import Shot, metrics
 from engine.characters import pose
 from engine.characters.presets import dew, pip, ren
 from engine.checks import _contacts
-from engine.core import V
+from engine.core import Mesh, V
+from engine.lettering import burmese_font, lettering, shape
 from engine.scene import Scene
+
+
+class TestLettering(unittest.TestCase):
+    def test_latin(self):
+        m = Mesh()
+        width, height = lettering(m, "AthanLab", V(1, 2, 3), 0.5)
+        v, i = m.pack()
+        self.assertAlmostEqual(np.ptp(v[:, 0]), width, places=2)
+        self.assertAlmostEqual(np.ptp(v[:, 1]), height, places=2)
+        np.testing.assert_allclose((v[:, :3].max(0) + v[:, :3].min(0)) / 2, [1, 2, 3], atol=0.01)
+        self.assertEqual(i.max(), len(v) - 1)
+        self.assertLessEqual(lettering(Mesh(), "AthanLab", V(0, 0, 0), 5, fit=2)[0], 2.0001)
+
+    def test_typing_grows_and_ends_complete(self):
+        counts = []
+        for show in (0, 0.5, 1):
+            m = Mesh()
+            lettering(m, "Hello", V(0, 0, 0), 1, show=show)
+            counts.append(m.count)
+        self.assertEqual(counts[0], 0)
+        self.assertTrue(0 < counts[1] < counts[2] == 4 * len(shape("Hello")[0]))
+
+    def test_missing_letter_is_an_error(self):
+        with self.assertRaises(ValueError):
+            shape("\u4f60")
+
+    @unittest.skipUnless(burmese_font(), "no Burmese font on this computer")
+    def test_burmese_is_shaped(self):
+        # The vowel sign E is stored after its consonant and drawn before it, inside one syllable.
+        rows, width, _ = shape("\u1000\u1031")
+        self.assertEqual(rows[:, 3].max(), 0)
+        self.assertGreater(width, shape("\u1000")[1] * 1.3)
+        # A stacked consonant goes under the first one: taller, hardly wider.
+        single, stacked = shape("\u1000"), shape("\u1000\u1039\u1000")
+        self.assertGreater(stacked[2], single[2] * 1.4)
+        self.assertLess(stacked[1], single[1] * 1.2)
+        # Latin and Burmese together
+        self.assertGreater(shape("AthanLab \u1014\u1032\u1037")[1], shape("AthanLab")[1])
 
 
 class TestEngine(unittest.TestCase):

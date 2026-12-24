@@ -71,6 +71,8 @@ When an AI agent keeps making the same mistake, give it a number. `python -m eng
 
 Get a key at [athanlab.com/dashboard/api](https://athanlab.com/dashboard/api), set it as `ATHANLAB_API_KEY`, and start the agent in this folder. No key is stored in the repo. AthanLab is optional, needs Node.js 20+ and an account with API access, and speaking uses your AthanLab characters.
 
+**Burmese text in the picture** works too: signs, phone screens and titles, with vowels and stacked letters in the right place ([how](engine/SCENE_API.md#lettering-and-burmese-text)). Burned-in captions are still Latin letters only.
+
 [Set it up, and what to know about word times and Burmese captions](docs/athanlab.md)
 
 ## Your own characters

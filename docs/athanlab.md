@@ -60,6 +60,10 @@ per line, not per word. Get word times one of two ways:
 The engine's caption font (Fredoka) has no Burmese letters, so Burmese words in `words.json` do not render as burned-in captions.
 Burmese **audio** is fine. For Burmese subtitles, make an SRT from the `manifest.json` that AthanLab writes and add it in your editor or on upload.
 
+Burmese text **inside the picture** does work: a phone screen, a shop sign, a title that types itself. Ask the agent for it, or see
+[Lettering and Burmese text](../engine/SCENE_API.md#lettering-and-burmese-text). Windows has a Burmese font already. If `python -m engine doctor`
+finds none, install Noto Sans Myanmar, Padauk or Pyidaungsu. Write in Unicode, not Zawgyi.
+
 ## Troubleshooting
 - `ATHANLAB_API_KEY is not set`: set it, then restart the agent from a new terminal.
 - `402 plan_required`: the account has no API access at the moment.

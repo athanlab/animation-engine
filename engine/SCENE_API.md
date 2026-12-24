@@ -163,6 +163,26 @@ buffers = m.pack()                     # vertices and indices, or None
 
 `ball` takes radii. `box` takes full dimensions. `add` takes a rows×columns×3 surface and computes normals unless provided. `k` is the material number and `c` is its optional variation. Useful materials include 8 for limbs, 20 for terrain, 21 for mountains, 22 for bark, 23 for needles, 24 for snow, 25 for stone, 31 for cream, 32 for red, 34 for a lit window, 35 for navy, 38 for masonry, 43 for fragments, 44 for wood, 46 for warm light, 48 for brass and 49 for water. `signs=("LODGE","OPEN","CAFÉ")` supplies optional text for boxes 37 (along Z), 50 and 51 (along X).
 
+## Lettering and Burmese text
+
+`lettering` draws text as part of the scene: a phone screen, a shop sign, a title. HarfBuzz shapes it, so Burmese vowels, medials and stacked consonants land where they should, and one line can mix Burmese and English. Captions are separate and stay Latin only.
+
+~~~python
+from engine.lettering import lettering
+from engine.core import V, ease, rot
+
+def sign(m, t):
+    m.box(V(0,3,-.06), (3.4,1.6,.1), 31)
+    lettering(m, "မင်္ဂလာပါ", V(0,3.3,0), .6, 35, fit=3, show=ease(.5,1.5,t))
+    lettering(m, "AthanLab", V(0,2.6,0), .4, 32, outline=.08, outline_k=35)
+    lettering(m, "OPEN", V(-1.5,1.6,.1), .4, 31, R=rot(.3), left=True)
+~~~
+
+- `lettering(m,text,o,size,k=31,R=eye3,show=1,fit=None,left=False,outline=0,outline_k=35,font=None)` returns the drawn width and height. Text faces local +Z. `o` is the centre of the ink, or its left edge with `left=True`. `size` is the font size and `fit` caps the width. `show` from 0 to 1 types whole letters or whole Burmese syllables. Keep it a little in front of the surface behind it.
+- `k` is a normal material, lit by the scene. For a glowing screen or a logo at night, give it a material number from 80 up and set its colour in the scene's `paint`.
+- Latin uses the bundled Fredoka. Burmese uses the first Unicode Burmese font found on the computer: Myanmar Text (part of Windows), Pyidaungsu, Noto Sans Myanmar, Padauk or Myanmar MN. `python -m engine doctor` shows which one. Pass `font="path/to/font.ttf"` to choose. Another computer may pick another font, so pass `font` when the look must match.
+- Text must be Unicode. Zawgyi text comes out scrambled: convert it first. A letter the font lacks raises an error instead of drawing a box.
+
 ## Review and pass criteria
 
 `check` writes `out/checks.json` and `out/feet.json` and exits 1 on failure. A video can be the whole story or one shot with a unique frame count. Head and contact checks use the scene in both modes. Keep the video in sync with the scene.

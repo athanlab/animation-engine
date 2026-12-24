@@ -56,6 +56,8 @@ Three routes, the user picks:
   Let the user pick from `athanlab_list_voices`, show the quote and get a yes, since speaking spends their characters. Then call
   `athanlab_speak_script` with an `out_subdir`, `output_format: "wav"` and `combine: true`. `combined.wav` is then an existing
   recording without word times: AthanLab times lines, not words. Burned-in captions cannot show Burmese letters; say so up front.
+  Burmese text inside the picture (phone screen, sign, title) works: use `engine.lettering` (SCENE_API.md, "Lettering and Burmese text").
+  Have the user read every Burmese line and approve it before you voice or draw it.
 If they lack timings, ask permission before sending audio to ElevenLabs with `PY -m engine voice stories/<name> --audio <file>`.
 Check for missing, overlapping or out-of-order words and read back 2-3 key times. Lock the voice before directing.
 

@@ -20,7 +20,7 @@ def doctor():
         print(f"{item:<22} {'PASS' if success else 'WARN' if optional else 'FAIL':<5} {detail}")
 
     report("Python >= 3.10", sys.version_info >= (3, 10), sys.version.split()[0])
-    for name in ("moderngl", "numpy", "scipy", "cv2", "PIL", "imageio_ffmpeg", "dotenv"):
+    for name in ("moderngl", "numpy", "scipy", "cv2", "PIL", "imageio_ffmpeg", "dotenv", "uharfbuzz"):
         try:
             report(name, True, getattr(importlib.import_module(name), "__version__", "imported"))
         except Exception as e:
@@ -48,6 +48,13 @@ def doctor():
         report("ELEVENLABS_API_KEY", found, "present" if found else "optional for bundled examples", True)
     except ImportError as e:
         report("ELEVENLABS_API_KEY", False, e, True)
+    try:
+        from .lettering import burmese_font
+
+        font = burmese_font()
+        report("Burmese font", bool(font), font.name if font else "optional, only for Burmese lettering in a scene", True)
+    except Exception as e:
+        report("Burmese font", False, e, True)
     return int(not ok)
 
 
