@@ -5,6 +5,8 @@ description: The NoCodeHack animation engine. Makes animated 9:16 Shorts (toon b
 
 # NoCodeHack animation engine
 
+(AthanLab fork: changed from the original to add the AthanLab voice route and this fork's clone URL.)
+
 You make animated Shorts in code. You do both jobs yourself: the **director** (story, voice, camera brief, review) and the
 **developer** (scene code, renders, fixes). One agent is enough. Talk to the user in short plain sentences.
 
@@ -12,7 +14,7 @@ You make animated Shorts in code. You do both jobs yourself: the **director** (s
 - Read `engine-root.txt` next to this SKILL.md. Line 1 = engine root, line 2 = the Python to use. Call them ROOT and PY.
 - No such file: this SKILL.md sits in `<ROOT>/.claude/skills/animation-engine/` or `<ROOT>/.agents/skills/animation-engine/`,
   so ROOT is three folders up; PY is `<ROOT>/.venv/Scripts/python.exe` (Windows) or `<ROOT>/.venv/bin/python`.
-- Still nothing (the user only has this file): clone `https://github.com/nocodehack/animation-engine` into `./animation-engine`
+- Still nothing (the user only has this file): clone `https://github.com/athanlab/animation-engine` into `./animation-engine`
   and run the install (section 1).
 - Every command below is `PY -m engine ...` run with the working directory = ROOT. Story folders can live anywhere; pass their path.
   Use the user's current project folder: `./stories/<name>/`.
@@ -42,7 +44,7 @@ Ask for the idea if there is none. Write `stories/<name>/story.md` with the eigh
 and the **world**. Also save the narration alone in `stories/<name>/script.txt`. **WAIT.**
 
 ### Step 2 · Voice with word times
-Two routes, the user picks:
+Three routes, the user picks:
 - **ElevenLabs (the default):** `PY -m engine voice stories/<name> --text stories/<name>/script.txt [--voice <id>]`.
   It asks the API for the audio AND the timestamps in the same call (letter times, grouped into words with start and end)
   and writes `voice.mp3` + `words.json`. `PY -m engine voices` lists their voices.
@@ -50,6 +52,10 @@ Two routes, the user picks:
   https://try.elevenlabs.io/m7d07a0chdsb (affiliate link). Have them put the key directly in `ROOT/.env`. Never request secrets in chat.
 - **Existing recording:** copy the supplied audio as `voice.mp3` (convert with FFmpeg if needed) and its matching word timings as
   `words.json`, a list like `[{"w":"Hello","s":0.0,"e":0.4}]` in seconds. Use the existing recording and word times without regenerating either.
+- **AthanLab (Burmese or English, optional):** only when the `athanlab_*` MCP tools are connected (setup: `ROOT/docs/athanlab.md`).
+  Let the user pick from `athanlab_list_voices`, show the quote and get a yes, since speaking spends their characters. Then call
+  `athanlab_speak_script` with an `out_subdir`, `output_format: "wav"` and `combine: true`. `combined.wav` is then an existing
+  recording without word times: AthanLab times lines, not words. Burned-in captions cannot show Burmese letters; say so up front.
 If they lack timings, ask permission before sending audio to ElevenLabs with `PY -m engine voice stories/<name> --audio <file>`.
 Check for missing, overlapping or out-of-order words and read back 2-3 key times. Lock the voice before directing.
 

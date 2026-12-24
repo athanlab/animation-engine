@@ -7,3 +7,7 @@ Shorts made with the engine belong to their makers; no credit is required.
 
 The caption font engine/fonts/Fredoka.ttf is by The Fredoka Project Authors,
 licensed under the SIL Open Font License 1.1 (engine/fonts/OFL.txt).
+
+This fork is maintained by AthanLab (https://athanlab.com). Changes from the original: AthanLab MCP configs for Claude Code
+and Codex (.mcp.json, .codex/config.toml), docs/athanlab.md, an AthanLab voice route in both SKILL.md files, and README and
+installation edits.

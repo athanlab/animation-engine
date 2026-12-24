@@ -1,0 +1,9 @@
+# AthanLab voice tools for Codex. Codex reads this file once you trust the project.
+# The key is never stored here: export ATHANLAB_API_KEY in the shell that starts Codex.
+# Codex desktop app: see docs/athanlab.md.
+[mcp_servers.athanlab]
+command = "npx"
+args = ["-y", "@athanlab/mcp"]
+env_vars = ["ATHANLAB_API_KEY"]
+startup_timeout_sec = 30
+tool_timeout_sec = 960

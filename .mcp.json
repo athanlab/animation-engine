@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "athanlab": {
+      "command": "npx",
+      "args": ["-y", "@athanlab/mcp"],
+      "env": {
+        "ATHANLAB_API_KEY": "${ATHANLAB_API_KEY:-}",
+        "ATHANLAB_OUTPUT_DIR": "${ATHANLAB_OUTPUT_DIR:-./athanlab-audio}"
+      }
+    }
+  }
+}

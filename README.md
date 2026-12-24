@@ -1,5 +1,5 @@
 ```
-Install the animation-engine skill from github.com/nocodehack/animation-engine and check my setup.
+Install the animation-engine skill from github.com/athanlab/animation-engine and check my setup.
 ```
 
 Paste the line above into **Claude Code** or **Codex** in an empty folder. It downloads the engine, installs what it needs and checks your setup (Python, GPU, FFmpeg). Then type **`/animation-engine`** in Claude Code, or say **"use the animation-engine skill"** in Codex.
@@ -8,13 +8,15 @@ Paste the line above into **Claude Code** or **Codex** in an empty folder. It do
 <summary><b>What the agent does</b> (or do it by hand)</summary>
 
 ```
-git clone https://github.com/nocodehack/animation-engine
+git clone https://github.com/athanlab/animation-engine
 cd animation-engine
 powershell -ExecutionPolicy Bypass -File install.ps1     # Windows
 bash install.sh                                          # macOS / Linux
 ```
 The installer makes a private `.venv`, installs `requirements.txt`, registers the skill for Claude Code (`~/.claude/skills/animation-engine`) and Codex (`~/.agents/skills/animation-engine`), and runs the setup check `python -m engine doctor`. The quick-test runs separately after setup.
 </details>
+
+> **This is [AthanLab](https://athanlab.com)'s fork of the [NoCodeHack animation engine](https://github.com/nocodehack/animation-engine).** NoCodeHack made the engine, the skill and the example Shorts. This fork adds ready-made MCP configs for AthanLab voices (Burmese and English) in Claude Code and Codex.
 
 <p align="center">
   <img src="docs/img/banner.png" alt="NoCodeHack animation engine: one story in, an animated Short out" width="100%">
@@ -29,7 +31,7 @@ The installer makes a private `.venv`, installs `requirements.txt`, registers th
   </tr>
 </table>
 
-<p align="center"><sub>Frames from our avalanche Short, made with this engine: Python + ModernGL, no Blender, no hand animation.</sub></p>
+<p align="center"><sub>Frames from NoCodeHack's avalanche Short, made with this engine: Python + ModernGL, no Blender, no hand animation.</sub></p>
 
 ---
 
@@ -58,6 +60,19 @@ When an AI agent keeps making the same mistake, give it a number. `python -m eng
 | **feet** | a planted foot on screen while the camera moves | under **2 px** of slip |
 | **camera** | speed, acceleration, jerk and rotation per frame | no isolated spikes |
 
+## Burmese voices with AthanLab
+
+[AthanLab](https://athanlab.com) is an AI voice studio for Myanmar, with natural Burmese and English text-to-speech. Its MCP server is already configured here for both agents:
+
+| Agent | Config |
+|---|---|
+| Claude Code | [`.mcp.json`](.mcp.json) |
+| Codex | [`.codex/config.toml`](.codex/config.toml) |
+
+Get a key at [athanlab.com/dashboard/api](https://athanlab.com/dashboard/api), set it as `ATHANLAB_API_KEY`, and start the agent in this folder. No key is stored in the repo. AthanLab is optional, needs Node.js 20+ and an account with API access, and speaking uses your AthanLab characters.
+
+[Set it up, and what to know about word times and Burmese captions](docs/athanlab.md)
+
 ## Your own characters
 
 <img src="docs/img/cast.jpg" width="100%" alt="Dew, Pip and Ren waving from the same spot in a snowy clearing">
@@ -75,9 +90,10 @@ engine/            the ModernGL engine: renderer, characters, environments, came
 examples/
   quick-test/      Dew and a surprise snowfall in two shots, six seconds
   character-swap/  the same shot with Dew, Pip and Ren
-  avalanche/       the hardest shot of our avalanche Short, with its voice and word times
+  avalanche/       the hardest shot of NoCodeHack's avalanche Short, with its voice and word times
 prompts/           five basic prompts: story, voice, direction, test shot, review
-docs/              installation, workflow, custom characters, troubleshooting
+docs/              installation, workflow, custom characters, AthanLab voices, troubleshooting
+.mcp.json          AthanLab MCP for Claude Code     .codex/config.toml  AthanLab MCP for Codex
 .claude/skills/    the skill for Claude Code      .agents/skills/  the same skill for Codex
 install.ps1        Windows installer              install.sh       macOS / Linux installer
 ```
@@ -86,7 +102,7 @@ install.ps1        Windows installer              install.sh       macOS / Linux
 
 In Claude Code, type `/animation-engine render the quick-test`. In Codex, ask *Use the animation-engine skill to render the quick-test.* Dew hears a rumble in the clearing. Watch his expression just before the cut.
 
-[Setup](docs/installation.md) · [Direct a shot](docs/workflow.md) · [Change the cast](docs/custom-characters.md) · [Fix a failed check](docs/troubleshooting.md)
+[Setup](docs/installation.md) · [AthanLab voices](docs/athanlab.md) · [Direct a shot](docs/workflow.md) · [Change the cast](docs/custom-characters.md) · [Fix a failed check](docs/troubleshooting.md)
 
 ## Commands
 
@@ -110,7 +126,7 @@ python -m engine check stories/my-short                   head / rim / feet / ca
 
 ## What it costs
 
-The engine is free. Choose one agent. Our creator estimates the avalanche experiment used about **3% of his weekly Codex allowance**, including both rendering approaches and the 4K master. That was one project on one account. Check your plan’s meter before and after the six-second draft to see your own usage. Rendering happens on your machine. Voice generation may cost extra.
+The engine is free. Choose one agent. NoCodeHack estimates the avalanche experiment used about **3% of his weekly Codex allowance**, including both rendering approaches and the 4K master. That was one project on one account. Check your plan’s meter before and after the six-second draft to see your own usage. Rendering happens on your machine. Voice generation may cost extra.
 
 ## FAQ
 
@@ -118,7 +134,7 @@ The engine is free. Choose one agent. Our creator estimates the avalanche experi
 
 **Do I need to know 3D or animation?** No. The agent writes the scene code and runs the checks; you judge the frames.
 
-**Does it work on Mac or Linux?** The engine ships `install.sh`, but we only tested it on Windows. Issues welcome.
+**Does it work on Mac or Linux?** The engine ships `install.sh`, but it has only been tested on Windows. Report engine problems to the [original project](https://github.com/nocodehack/animation-engine/issues).
 
 **Something failed?** See [`docs/troubleshooting.md`](docs/troubleshooting.md), or ask the agent: *"check my setup"*.
 
@@ -126,4 +142,4 @@ The engine is free. Choose one agent. Our creator estimates the avalanche experi
 
 Apache 2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Use it, change it, make money with it. If you republish the engine itself, keep the `NOTICE` file. The caption font (Fredoka) is under the SIL Open Font License.
 
-<p align="center"><sub>Made by <a href="https://www.youtube.com/@nocodehack">NoCodeHack</a></sub></p>
+<p align="center"><sub>Engine made by <a href="https://www.youtube.com/@nocodehack">NoCodeHack</a> · Fork by <a href="https://athanlab.com">AthanLab</a></sub></p>

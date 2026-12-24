@@ -4,14 +4,14 @@
 Open Claude Code or Codex in a new, empty folder and paste:
 
 ```
-Install the animation-engine skill from github.com/nocodehack/animation-engine and check my setup.
+Install the animation-engine skill from github.com/athanlab/animation-engine and check my setup.
 ```
 
 The agent clones this repo into `./animation-engine`, runs the installer and reads you the setup check.
 
 ## By hand
 ```
-git clone https://github.com/nocodehack/animation-engine
+git clone https://github.com/athanlab/animation-engine
 cd animation-engine
 powershell -ExecutionPolicy Bypass -File install.ps1     # Windows
 bash install.sh                                          # macOS / Linux
